@@ -21,6 +21,13 @@
 #include <driver/adc.h>
 #include "sdkconfig.h"
 
+// arduino-esp32 >= 3.3 releases the BLE controller memory in initArduino()
+// unless a linked library marks BLE as in use. This header's constructor sets
+// that flag; without it NimBLEDevice::init() fails and createServer() crashes.
+#if __has_include("esp32-hal-alloc-ble-mem.h")
+#include "esp32-hal-alloc-ble-mem.h"
+#endif
+
 
 #if defined(CONFIG_ARDUHAL_ESP_LOG)
   #include "esp32-hal-log.h"
